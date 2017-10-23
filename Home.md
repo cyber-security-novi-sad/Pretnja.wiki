@@ -1,24 +1,24 @@
 <h1 align="center"><b>Exploits Detection System (EDS)</b></h1>
 
-<p align="center"><img src="https://github.com/NNemanjaMM/EDS/blob/master/Wiki-Resources/icon.png"/></p>
+<p align="center"><img src="https://github.com/cyber-security-novi-sad/Pretnja/blob/master/Wiki-Resources/icon.png"/></p>
 
 ## The Idea
 The project's idea is to create a flexible application for finding vulnerabilities and their potential exploits on the given data flow diagram (DFD).
 
-The input diagram is an XML document which defined under the [XML Schema](https://github.com/NNemanjaMM/EDS/blob/master/TAS-Solution/resources/schemas/DiagramSchema.xsd). This XML Schema can be modified and expanded for the specific needs of the project. The same goes for exploits and assets. If the existing definitions are not suitable and more exploits or assets are needed, the user can simply modify these XML files. If [exploit](https://github.com/NNemanjaMM/EDS/wiki/Glossary#exploit-definitions) and [asset definitions](https://github.com/NNemanjaMM/EDS/wiki/Glossary#asset-definitions) are updated the rule-engine definition files have to be updated as well, so changes can be included in the analyzing process.
+The input diagram is an XML document which defined under the [basic](https://github.com/cyber-security-novi-sad/Pretnja/blob/master/EDS-Solution/resources/schemas/DiagramSchema.xsd) and [extended](https://github.com/cyber-security-novi-sad/Pretnja/blob/master/EDS-Solution/resources/schemas/ComponentsSchema.xsd). This XML Schema can be modified and expanded for the specific needs of the project. The same goes for exploits and assets. If the existing definitions are not suitable and more exploits or assets are needed, the user can simply modify these XML files. If [exploit](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#exploit-definitions) and [asset definitions](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#asset-definitions) are updated the rule-engine definition files have to be updated as well, so changes can be included in the analyzing process.
 
 ## System structure
 
-<p align="center"><img width="600" src="https://github.com/NNemanjaMM/EDS/blob/master/Wiki-Resources/structure.png"/></p>
+<p align="center"><img width="600" src="https://github.com/cyber-security-novi-sad/Pretnja/blob/master/Wiki-Resources/structure.png"/></p>
 
 The system consists of five components:
 1. EDS Application (written in Java) - Main part of the system that manages resource files, decomposes DFD into patterns, generates reports, etc.
 2. Rule Definitions (Drools files) - Files which contain definitions of rules used to find potential exploits
 3. Data Flow Diagram Schema (XML Schema file) - XML Schema used to validate input DFD
-4. [Exploit Definitions](https://github.com/NNemanjaMM/EDS/wiki/Glossary#exploit-definitions) (XML file) - Contains definitions of exploits which can be found and are used in rules
-5. [Asset Definitions](https://github.com/NNemanjaMM/EDS/wiki/Glossary#asset-definitions) (XML file) - Contains definitions of assets which are in use 
-6. [XML Schema Apply Tool](https://github.com/NNemanjaMM/EDS/wiki/Glossary#xml-schema-apply-tool) - Simple tool that applies changes on XML schema by creating library with classes that describe XML schema elements
-7. [.tm7 to Input DFD Conversion Tool](https://github.com/NNemanjaMM/EDS/wiki/Glossary#tm7-to-input-dfd-conversion-tool) - Tool that converts DFDs created with Microsoft Threat Modelling Tool to DFDs suitable for this system
+4. [Exploit Definitions](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#exploit-definitions) (XML file) - Contains definitions of exploits which can be found and are used in rules
+5. [Asset Definitions](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#asset-definitions) (XML file) - Contains definitions of assets which are in use 
+6. [XML Schema Apply Tool](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#xml-schema-apply-tool) - Simple tool that applies changes on XML schema by creating library with classes that describe XML schema elements
+7. [.tm7 to Input DFD Conversion Tool](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#tm7-to-input-dfd-conversion-tool) - Tool that converts DFDs created with Microsoft Threat Modelling Tool to DFDs suitable for this system
 
 There are two more components that are not part of the system but are used for properly handling:
 
@@ -38,10 +38,10 @@ Analyzing process can be divided into six main phases:
 6. Creating report
 
 ### 1. Validating and importing resources
-When the analyzing process is started, the system checks if the required XML documents are valid, and loads them afterward. These documents are: [asset definitions](https://github.com/NNemanjaMM/EDS/wiki/Glossary#asset-definitions) document, [exploit definitions](https://github.com/NNemanjaMM/EDS/wiki/Glossary#exploit-definitions) documents and system's data flow diagram (which will be analyzed).
+When the analyzing process is started, the system checks if the required XML documents are valid, and loads them afterward. These documents are: [asset definitions](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#asset-definitions) document, [exploit definitions](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#exploit-definitions) documents and system's data flow diagram (which will be analyzed).
 
 ### 2. Applying assets
-Because elements on DFD contain only id's of the assets they hold, the system has to merge [asset definitions](https://github.com/NNemanjaMM/EDS/wiki/Glossary#asset-definitions) to diagram elements using these id's. After merging, the application can easily access properties of each element's assets.
+Because elements on DFD contain only id's of the assets they hold, the system has to merge [asset definitions](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#asset-definitions) to diagram elements using these id's. After merging, the application can easily access properties of each element's assets.
 
 ### 3. Decomposing data flow diagram
 Next step is decomposing diagram into patterns that will be analyzed. The algorithm goes through every diagram's node and finds all the other nodes that are directly or indirectly leading to this one. Patterns are made out of these nodes and links. Also, every node has a pattern representing itself (this pattern has no links, just node).
@@ -59,7 +59,7 @@ Rest of the rules are searching for vulnerabilities in this pattern. They are ch
 When pattern's vulnerability is discovered, rules are for looking for an exploit that could exploit this vulnerability. When the exploit is found, it's id is added to this pattern's list of discovered exploits.
 
 ### 5. Applying exploits
-When potential exploits are discovered for each pattern and their id's are saved, system loads exploits definitions. Using exploit id's, the system merges [exploit definitions](https://github.com/NNemanjaMM/EDS/wiki/Glossary#exploit-definitions) to patterns. Now, patterns contain definitions of exploits which are found over it and every definition contains exploit description and recommended countermeasures.
+When potential exploits are discovered for each pattern and their id's are saved, system loads exploits definitions. Using exploit id's, the system merges [exploit definitions](https://github.com/cyber-security-novi-sad/Pretnja/wiki/Glossary#exploit-definitions) to patterns. Now, patterns contain definitions of exploits which are found over it and every definition contains exploit description and recommended countermeasures.
 
 ### 6. Creating report
 Every diagram pattern which contains at least one exploit is converted to a report-pattern. Report-pattern contains information that would be useful for the user: pattern starting element, pattern ending element and list of potential exploits. Report-patterns are gathered and combined into report XML. Some basic information is added to this report: date and time of creation and name of diagram that was analyzed. This report is saved to file that is chosen by the user.  
@@ -86,10 +86,10 @@ The application has a modest user interface and it is easy to use.
 
 The user has to choose a location of diagram that is going to be analyzed, and location where the report will be saved. As additional settings, the user can locate another resource XML files where exploits and assets are defined or another diagram XML schema file. The picture below shows application's main window. After the user clicks "Analyze diagram and Create report" button, the process is started and the status window pops out.
 
-<p align="center"><img src="https://github.com/NNemanjaMM/EDS/blob/master/Wiki-Resources/app.png"/></p>
+<p align="center"><img src="https://github.com/cyber-security-novi-sad/Pretnja/blob/master/Wiki-Resources/app.png"/></p>
 
 Status window shows the current state of the analyzing process and a "Cancel" button. This button can be used at any time to stop the process. You can see the status window at the picture below.
 
-<p align="center"><img src="https://github.com/NNemanjaMM/EDS/blob/master/Wiki-Resources/load.png"/></p>
+<p align="center"><img src="https://github.com/cyber-security-novi-sad/Pretnja/blob/master/Wiki-Resources/load.png"/></p>
 
 When the process is finished successfully user is prompted to close the dialog or to locate the report. Otherwise, if the process had an error and did not finish, there is an error message displayed.
