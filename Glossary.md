@@ -2,7 +2,7 @@
 
 ## Asset definitions
 
-[Asset definitions](https://github.com/NNemanjaMM/EDS/blob/master/EDS-Solution/resources/diagrams/assets_definition.xml) is an XML file where assets are defined. Only assets that are defined in this file can be used in the application. The user can add new asset definitions, modify or delete existing by modifying asset definitions file. Asset definitions file has to be in accordance with its [XML Schema](https://github.com/NNemanjaMM/EDS/blob/master/EDS-Solution/resources/schemas/AssetSchema.xsd) after any modification. Otherwise, the system won't be functioning properly.
+[Asset definitions](https://github.com/cyber-security-novi-sad/Pretnja/blob/master/EDS-Solution/resources/diagrams/assets_definition.xml) is an XML file where assets are defined. Only assets that are defined in this file can be used in the application. The user can add new asset definitions, modify or delete existing by modifying asset definitions file. Asset definitions file has to be in accordance with its [XML Schema](https://github.com/cyber-security-novi-sad/Pretnja/blob/master/EDS-Solution/resources/schemas/AssetSchema.xsd) after any modification. Otherwise, the system won't be functioning properly.
 
 Asset from asset definitions file is mapped to diagram element using its id. 
 
@@ -26,11 +26,11 @@ When the asset is defined following properties have to be specified:
 7. impactIntegrity - An integer value which tells what is an impact of losing the integrity of this asset, where `1` is the lowest and `5` is the highest impact. If we are not protecting this asset's integrity, this attribute wouldn't be considered
 8. impactAvailability - An integer value which tells what is an impact of losing the availability of this asset, where `1` is the lowest and `5` is the highest impact. If we are not protecting this asset's availability, this attribute wouldn't be considered
 
-Go back to [wiki home](https://github.com/NNemanjaMM/EDS/wiki).
+Go back to [wiki home](https://github.com/cyber-security-novi-sad/Pretnja/wiki).
 
 ## Exploit definitions
 
-[Exploit definitions](https://github.com/NNemanjaMM/EDS/blob/master/EDS-Solution/resources/diagrams/exploits_definitions.xml) is an XML file where exploits are defined. Only exploits that are defined in this file can be used in the application. The user can add new exploits definitions, modify or delete existing by modifying exploits definitions file. Exploit definitions file has to be in accordance with its [XML Schema](https://github.com/NNemanjaMM/EDS/blob/master/EDS-Solution/resources/schemas/ExploitsSchema.xsd) after any modification. Otherwise, the system won't be functioning properly.
+[Exploit definitions](https://github.com/cyber-security-novi-sad/Pretnja/blob/master/EDS-Solution/resources/diagrams/exploits_definitions.xml) is an XML file where exploits are defined. Only exploits that are defined in this file can be used in the application. The user can add new exploits definitions, modify or delete existing by modifying exploits definitions file. Exploit definitions file has to be in accordance with its [XML Schema](https://github.com/cyber-security-novi-sad/Pretnja/blob/master/EDS-Solution/resources/schemas/ExploitsSchema.xsd) after any modification. Otherwise, the system won't be functioning properly.
 
 Exploit from the exploit definitions file is mapped to the exploit occurrence in rule definitions files using its id. 
 
@@ -54,7 +54,7 @@ The structure of the exploit definition is following:
 3. description - Text with links that describes an exploit
 4. countermeasures - Text with links that recommends how to fix vulnerabilities that are causing this exploit
 
-Go back to [wiki home](https://github.com/NNemanjaMM/EDS/wiki).
+Go back to [wiki home](https://github.com/cyber-security-novi-sad/Pretnja/wiki).
 
 ## XML Schema Apply Tool
 
@@ -64,7 +64,7 @@ Conversion of XML schema to object model is implemented using XJC tool. Java cla
 
 Tool's batch file should be run from Windows Command Prompt, with one parameter that represents XML schema location.
 
-Go back to [wiki home](https://github.com/NNemanjaMM/EDS/wiki).
+Go back to [wiki home](https://github.com/cyber-security-novi-sad/Pretnja/wiki).
 
 ## .tm7 to Input DFD Conversion Tool
 
@@ -74,4 +74,4 @@ Conversion Tool goes through .tm7 file looking for DFD elements definition. When
 
 This tool should be run from Windows Command Prompt with a .tm7 file location given as a parameter.
 
-Go back to [wiki home](https://github.com/NNemanjaMM/EDS/wiki).
+Go back to [wiki home](https://github.com/cyber-security-novi-sad/Pretnja/wiki).
